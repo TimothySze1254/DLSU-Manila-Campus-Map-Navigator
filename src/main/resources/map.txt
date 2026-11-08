@@ -1,0 +1,28 @@
+>>> Place 1 | Place 2 | distance in meters (based in Google Maps)
+
+Corazon Aquino Democratic Square | Velasco Hall | 49
+Corazon Aquino Democratic Square | St. Joseph Hall | 59
+Corazon Aquino Democratic Square | Br. Alphonsus Bloemen Hall | 57.5
+Corazon Aquino Democratic Square | Don Enrique T. Yuchengco Hall | 74
+Corazon Aquino Democratic Square | St. La Salle Hall | 110
+Corazon Aquino Democratic Square | North Gate | 88.5
+Corazon Aquino Democratic Square | Learning Commons | 30
+
+St. Joseph Hall | Agno Gate | 28
+Br. Alphonsus Bloemen Hall | Agno Gate | 48
+
+Br. Alphonsus Bloemen Hall | St. Miguel Hall | 27
+St. Joseph Hall | St. Miguel Hall | 73.5
+Velasco Hall | St. Miguel Hall | 60.5
+
+St. Miguel Hall | St. Mutien Marie Hall | 35.5
+
+Agno Gate | Gokongwei Hall | 59
+Gokongwei Hall | Br. Andrew Gonzales Hall | 101.5
+Br. Andrew Gonzales Hall | Enrique M. Razon Sports Center | 17
+
+St. Miguel Hall | Gokongwei Hall | 26
+
+Don Enrique T. Yuchengco Hall | Br. Connon Hall | 44.5
+
+St. Joseph Hall | Faculty Center | 40
