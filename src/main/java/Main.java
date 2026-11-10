@@ -90,5 +90,15 @@ public class Main {
         System.out.println("Map loaded: " + graph.size() + " places.");
     }
 
+    // Menu choice 2: show all places in A-Z order
+    private static void showPlaces() {
+        if (!mapLoaded) {
+            System.out.println("[Error] No map loaded. Choose 1 first.");
+            return;
+        }
+        PlaceSorter.printAlphabeticalList(graph.getPlaces());
+    }
+
+
 
 }
