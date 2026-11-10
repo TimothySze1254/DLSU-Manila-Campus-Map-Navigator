@@ -12,7 +12,6 @@ public class MyArrayList<E> {
             resize();
         }
         data[size++] = item;
-        size++;
     }
 
     @SuppressWarnings("unchecked")
