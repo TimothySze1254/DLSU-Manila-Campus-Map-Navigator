@@ -73,4 +73,22 @@ public class Main {
             System.out.println("[Error] File name cannot be empty.");
             return;
         }
+
+        MyGraph newGraph = new MyGraph();
+        if (!newGraph.loadMap(filename)) {
+            System.out.println("[Error] File not found or could not "
+                    + "be read: " + filename);
+            return;
+        }
+        if (newGraph.size() == 0) {
+            System.out.println("[Error] The file has no valid roads.");
+            return;
+        }
+
+        graph = newGraph;
+        mapLoaded = true;
+        System.out.println("Map loaded: " + graph.size() + " places.");
+    }
+
+
 }
