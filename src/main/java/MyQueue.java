@@ -10,4 +10,15 @@ public class MyQueue {
             front = 0;
             count = 0;
         }
-}
+
+        // Add an item at the back, resize first if the array is full
+        public void enqueue(int value) {
+            if (count == data.length) {
+                resize();
+            }
+            int back = (front + count) % data.length;
+            data[back] = value;
+            count++;
+        }
+
+    }
