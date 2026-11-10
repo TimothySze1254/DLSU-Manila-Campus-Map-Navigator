@@ -52,4 +52,11 @@ public class PathFinder {
             at = parent[at];
         }
 
+        // Flip it so the path reads start -> end
+        for (int i = backwards.size() - 1; i >= 0; i--) {
+            path.add(backwards.get(i));
+        }
+        return path;
+    }
+
     }
