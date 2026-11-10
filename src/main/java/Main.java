@@ -16,4 +16,23 @@ public class Main {
             if (choice == null) {
                 break;
             }
+            // Safety net so one bad action never crashes the program
+            try {
+                switch (choice) {
+                    case "1":
+                        loadMap();
+                        break;
+                    case "2":
+                        showPlaces();
+                        break;
+                    case "3":
+                        findPath();
+                        break;
+                    case "4":
+                        running = false;
+                        break;
+                    default:
+                        System.out.println("[Error] Please enter 1, 2, "
+                                + "3, or 4.");
+                }
 }
