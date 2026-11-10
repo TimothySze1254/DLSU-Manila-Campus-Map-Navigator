@@ -44,4 +44,12 @@ public class Main {
 
         System.out.println("Goodbye!");
     }
+
+    private static void showMenu() {
+        System.out.println("\n===== CAMPUS MAP FINDER =====");
+        System.out.println("1. Load the map file");
+        System.out.println("2. Show all places (A-Z)");
+        System.out.println("3. Find a path between 2 places");
+        System.out.println("4. Quit");
+    }
 }
