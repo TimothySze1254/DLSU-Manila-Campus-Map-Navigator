@@ -52,4 +52,13 @@ public class Main {
         System.out.println("3. Find a path between 2 places");
         System.out.println("4. Quit");
     }
+
+    // Prints a prompt and returns the trimmed line, or null if no input
+    private static String readLine(String prompt) {
+        System.out.print(prompt);
+        if (!input.hasNextLine()) {
+            return null;
+        }
+        return input.nextLine().trim();
+    }
 }
