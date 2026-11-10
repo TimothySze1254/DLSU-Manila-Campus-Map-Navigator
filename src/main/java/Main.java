@@ -99,6 +99,37 @@ public class Main {
         PlaceSorter.printAlphabeticalList(graph.getPlaces());
     }
 
+    // Menu choice 3: ask for two places and show the BFS path
+    private static void findPath() {
+        if (!mapLoaded) {
+            System.out.println("[Error] No map loaded. Choose 1 first.");
+            return;
+        }
+
+        MyArrayList<String> places = graph.getPlaces();
+
+        String startName = readLine("Enter starting place: ");
+        if (startName == null) {
+            return;
+        }
+        int start = PlaceSorter.linearSearch(places, startName);
+        if (start == -1) {
+            System.out.println("[Error] Place not found: '"
+                    + startName + "'");
+            return;
+        }
+
+        String endName = readLine("Enter destination: ");
+        if (endName == null) {
+            return;
+        }
+        int end = PlaceSorter.linearSearch(places, endName);
+        if (end == -1) {
+            System.out.println("[Error] Place not found: '"
+                    + endName + "'");
+            return;
+        }
+
 
 
 }
