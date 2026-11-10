@@ -3,7 +3,7 @@ public class PathFinder {
     // Finds the path with the fewest stops from start to end using BFS.
     // Returns the place indexes in order (start first, end last).
     // Returns an empty list if there is no path or an index is invalid.
-    public static MyArrayList<Integer> findPath(MyGraph graph,
+    public static MyArrayList<Integer> findPath(MyGraph<?> graph,
                                                 int start, int end) {
         MyArrayList<Integer> path = new MyArrayList<>();
         int n = graph.size();
@@ -27,7 +27,7 @@ public class PathFinder {
         // Explore outward one hop at a time until the end is reached
         while (!queue.isEmpty() && !visited[end]) {
             int current = queue.dequeue();
-            MyArrayList<Integer> neighbors = graph.getNeighbors(current);
+            MyArrayList<Integer> neighbors = graph.getNeighborsOf(current);
 
             for (int i = 0; i < neighbors.size(); i++) {
                 int next = neighbors.get(i);

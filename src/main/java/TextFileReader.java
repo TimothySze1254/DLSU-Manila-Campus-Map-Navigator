@@ -7,11 +7,20 @@ import java.util.stream.Stream;
 public class TextFileReader {
     public static ArrayList<String[]> read(String filename) throws IOException {
         ArrayList<String[]> content = new ArrayList<>();
+
         // Read the file line-by-line
-        try (Stream<String> lines = Files.lines(Path.of("src/main/resources/" + filename))) {
+        try (Stream<String> lines = Files.lines(
+                Path.of("src/main/resources/" + filename))) {
+
             lines.forEach(line -> {
-                String[] columns = line.split(" \\| "); // Split the line using the delimiter
-                if (columns.length > 1) content.add(columns); // Record the split line (exclude if blank)
+                // Split the line using the delimiter
+                String[] columns = line.split(" \\| ");
+
+                // Record the split line
+                // Exclude if blank or meant to be skipped
+                if (columns.length > 1 && !columns[0].contains(">>>")) {
+                    content.add(columns);
+                }
             });
         }
         return content;

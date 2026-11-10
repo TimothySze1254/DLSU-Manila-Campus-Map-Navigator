@@ -1,4 +1,5 @@
 >>> Place 1 | Place 2 | distance in meters (based in Google Maps)
+>>> 16 places
 
 Corazon Aquino Democratic Square | Velasco Hall | 49
 Corazon Aquino Democratic Square | St. Joseph Hall | 59
