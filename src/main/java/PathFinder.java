@@ -38,4 +38,18 @@ public class PathFinder {
                 }
             }
         }
-}
+
+        // If the end was never reached, there is no path
+        if (!visited[end]) {
+            return path;
+        }
+
+        // Follow parents from end back to start (comes out reversed)
+        MyArrayList<Integer> backwards = new MyArrayList<>();
+        int at = end;
+        while (at != -1) {
+            backwards.add(at);
+            at = parent[at];
+        }
+
+    }
