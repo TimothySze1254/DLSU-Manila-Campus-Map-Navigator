@@ -130,6 +130,37 @@ public class Main {
             return;
         }
 
+        if (start == end) {
+            System.out.println("You are already at " + places.get(start)
+                    + " (0 stops).");
+            return;
+        }
+
+        MyArrayList<Integer> path = PathFinder.findPath(graph, start, end);
+        if (path.isEmpty()) {
+            System.out.println("[Error] No path between "
+                    + places.get(start) + " and " + places.get(end) + ".");
+            return;
+        }
+
+        printPath(places, path);
+    }
+
+    // Prints the path as A -> B -> C and the number of stops
+    private static void printPath(MyArrayList<String> places,
+                                  MyArrayList<Integer> path) {
+        System.out.println("\nShortest path:");
+        for (int i = 0; i < path.size(); i++) {
+            System.out.print(places.get(path.get(i)));
+            if (i < path.size() - 1) {
+                System.out.print(" -> ");
+            }
+        }
+        // A "stop" here is one move between places (places - 1)
+        System.out.println("\nNumber of stops: " + (path.size() - 1));
+    }
+
+
 
 
 }
