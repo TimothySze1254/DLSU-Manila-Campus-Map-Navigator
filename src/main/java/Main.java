@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class Main {
     private static Scanner input = new Scanner(System.in);
-    private static MyGraph graph = new MyGraph();
+    private static MyGraph<String> graph = new MyGraph<>();
     private static boolean mapLoaded = false;
 
     public static void main(String[] args) {
@@ -65,17 +65,11 @@ public class Main {
     // Menu choice 1: load a map into a NEW graph, so a failed load
     // does not destroy a map that was already loaded
     private static void loadMap() {
-        String filename = readLine("Enter map file name: ");
-        if (filename == null) {
-            return;
-        }
-        if (filename.isEmpty()) {
-            System.out.println("[Error] File name cannot be empty.");
-            return;
-        }
+        //String filename = readLine("Enter map file name: ");
+        String filename = "map.txt";
 
-        MyGraph newGraph = new MyGraph();
-        if (!newGraph.loadMap(filename)) {
+        MyGraph<String> newGraph = new MyGraph<>();
+        if (!newGraph.loadMap()) {
             System.out.println("[Error] File not found or could not "
                     + "be read: " + filename);
             return;
