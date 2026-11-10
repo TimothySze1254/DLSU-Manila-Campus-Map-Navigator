@@ -61,4 +61,16 @@ public class Main {
         }
         return input.nextLine().trim();
     }
+
+    // Menu choice 1: load a map into a NEW graph, so a failed load
+    // does not destroy a map that was already loaded
+    private static void loadMap() {
+        String filename = readLine("Enter map file name: ");
+        if (filename == null) {
+            return;
+        }
+        if (filename.isEmpty()) {
+            System.out.println("[Error] File name cannot be empty.");
+            return;
+        }
 }
