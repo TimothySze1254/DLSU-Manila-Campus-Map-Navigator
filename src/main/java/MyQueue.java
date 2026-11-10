@@ -1,4 +1,4 @@
-public class MyQueue {
+
     public class MyQueue {
         private int[] data;
         private int front;  // index of the oldest item in the queue
@@ -52,4 +52,4 @@ public class MyQueue {
         }
     }
 
-    }
+
