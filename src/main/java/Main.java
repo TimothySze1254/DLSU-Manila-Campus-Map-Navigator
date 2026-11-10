@@ -35,4 +35,13 @@ public class Main {
                         System.out.println("[Error] Please enter 1, 2, "
                                 + "3, or 4.");
                 }
+
+            } catch (RuntimeException e) {
+                System.out.println("[Error] Something went wrong: "
+                        + e.getMessage());
+            }
+        }
+
+        System.out.println("Goodbye!");
+    }
 }
