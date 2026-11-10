@@ -6,19 +6,27 @@ public class MyGraph<V> {
         // TODO: to store distance & other info for each node
     }
 
-    HashMap<V,ArrayList<V>> adjList = new HashMap<>();
+    HashMap<V,MyArrayList<V>> adjList = new HashMap<>();
+    // For the index of a given place
+    MyArrayList<V> places = new MyArrayList<>();
 
     void addEdge(V origin, V destination) {
-        ArrayList<V> nodes;
+        MyArrayList<V> nodes;
         if (!adjList.containsKey(origin)){
-            nodes = new ArrayList<>(); // origin is not yet in the adjacency list
+            // origin is not yet in the adjacency list
+            nodes = new MyArrayList<>();
+            places.add(origin);
         } else {
-            nodes = adjList.get(origin); // origin already in the adjacency list
+            // origin already in the adjacency list
+            nodes = adjList.get(origin);
         }
-        nodes.add(destination); // Append a new destination to origin's list of nodes
+
+        // Append a new destination to origin's list of nodes
+        nodes.add(destination);
         adjList.put(origin, nodes);
 
-        if (!adjList.containsKey(destination)) { // Ensures the B->A adjacency is also added when adding A->B
+        // Ensures the B -> A adjacency is also added when adding A -> B
+        if (!adjList.containsKey(destination)) {
             addEdge(destination, origin);
         }
     }
@@ -28,25 +36,54 @@ public class MyGraph<V> {
     }
 
     void displayGraph() {
-        for (Map.Entry<V,ArrayList<V>> m : adjList.entrySet()) { // Display the connections of each node
+        // Display the connections of each node
+        for (Map.Entry<V,MyArrayList<V>> m : adjList.entrySet()) {
             IO.println(m.getKey() + " ==> " + m.getValue());
         }
     }
 
     @SuppressWarnings("unchecked")
-    void loadMap() {
+    boolean loadMap() {
         ArrayList<String[]> rawMap;
+
+        // Load the map from the text file
         try {
-            rawMap = TextFileReader.read("map.txt"); // Load the map from the text file
+            rawMap = TextFileReader.read("map.txt");
         } catch (IOException e) {
-            IO.println("The map file could not be found or read.");
-            return;
+            //IO.println("The map file could not be found or read.");
+            return false;
         }
 
-        for (String[] line : rawMap) { // Build the graph 1 edge at a time
+        // Build the graph 1 edge at a time
+        for (String[] line : rawMap) {
             //IO.println(Arrays.toString(line));
             addEdge((V) line[0], (V) line[1]);
         }
+
+        return true;
+    }
+
+    public int size() {
+        return adjList.size();
+    }
+
+    public MyArrayList<V> getPlaces() {
+        return places;
+    }
+
+    public MyArrayList<Integer> getNeighborsOf(int nodeIdx) {
+        V node = places.get(nodeIdx); // Corresponding place based on index
+
+        MyArrayList<V> neighbors = adjList.get(node);
+        MyArrayList<Integer> neighborsIdx = new MyArrayList<>();
+
+        // Get the index of each neighbor
+        for (int i = 0; i < neighbors.size(); i++) {
+            int idx = places.indexOf(neighbors.get(i));
+            neighborsIdx.add(idx);
+        }
+
+        return neighborsIdx;
     }
 
     void main() {
