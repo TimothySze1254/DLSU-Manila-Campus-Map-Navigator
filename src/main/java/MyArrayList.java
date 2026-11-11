@@ -1,3 +1,6 @@
+import java.util.Arrays;
+import java.util.Objects;
+
 public class MyArrayList<E> {
     private Object[] data;
     private int size;
@@ -16,20 +19,20 @@ public class MyArrayList<E> {
         data[size++] = item;
     }
 
-    // get item at specific index with bounds checking
+    // Get item at specific index with bounds checking
     @SuppressWarnings("unchecked")
     public E get(int index) {
         checkIndex(index);
         return (E) data[index];
     }
 
-    // overwrite item  at an existing index
+    // Overwrite item at an existing index
     public void set(int index, E item) {
         checkIndex(index);
         data[index] = item;
     }
 
-    // FInd the index if an item, handles nulls safely too
+    // Find the index if an item, handles nulls safely too
     public int indexOf(E item) {
         for (int i = 0; i < size; i++) {
             if (data[i] == null) {
@@ -58,7 +61,7 @@ public class MyArrayList<E> {
         return size == 0;
     }
 
-    // Helper: make sure index is valid vefore accessing
+    // Helper: make sure index is valid before accessing
     private void checkIndex(int index) {
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Bad index: " + index);
@@ -72,5 +75,14 @@ public class MyArrayList<E> {
             bigger[i]  = data[i];
         }
         data = bigger;
+    }
+
+    @Override
+    public String toString() {
+        String[] cleanData = Arrays.stream(data)
+                .filter(Objects::nonNull)
+                .toArray(String[]::new);
+
+        return Arrays.toString(cleanData);
     }
 }

@@ -7,9 +7,11 @@ public class MyGraph<V> {
     }
 
     HashMap<V,MyArrayList<V>> adjList = new HashMap<>();
-    // For the index of a given place
+    // Used to obtain the index of a given place
     MyArrayList<V> places = new MyArrayList<>();
 
+    // Creates an edge between 2 nodes of the graph
+    // Records an edge in the adjacency list
     void addEdge(V origin, V destination) {
         MyArrayList<V> nodes;
         if (!adjList.containsKey(origin)){
@@ -31,10 +33,7 @@ public class MyGraph<V> {
         }
     }
 
-    Set<V> getNodes() {
-        return adjList.keySet();
-    }
-
+    // Display the adjacency list
     void displayGraph() {
         // Display the connections of each node
         for (Map.Entry<V,MyArrayList<V>> m : adjList.entrySet()) {
@@ -42,11 +41,10 @@ public class MyGraph<V> {
         }
     }
 
+    // Load the map from the text file and build the graph
     @SuppressWarnings("unchecked")
     boolean loadMap() {
         ArrayList<String[]> rawMap;
-
-        // Load the map from the text file
         try {
             rawMap = TextFileReader.read("map.txt");
         } catch (IOException e) {
@@ -63,14 +61,17 @@ public class MyGraph<V> {
         return true;
     }
 
+    // Return the number of nodes in the graph
     public int size() {
         return adjList.size();
     }
 
+    // Return the complete list of places (nodes)
     public MyArrayList<V> getPlaces() {
         return places;
     }
 
+    // Retrieve the indices of the neighbors of a given node index
     public MyArrayList<Integer> getNeighborsOf(int nodeIdx) {
         V node = places.get(nodeIdx); // Corresponding place based on index
 
@@ -88,6 +89,7 @@ public class MyGraph<V> {
 
     void main() {
         MyGraph<String> map = new MyGraph<>();
+        IO.println("\n--- Map Adjacency List ---");
         map.loadMap();
         IO.println();
         map.displayGraph();

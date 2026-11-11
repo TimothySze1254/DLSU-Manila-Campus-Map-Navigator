@@ -13,7 +13,7 @@ public class PathFinder {
             return path;
         }
 
-         // visited: places already queued; parent: where we came from
+        // Visited: places already queued; parent: where we came from
         boolean[] visited = new boolean[n];
         int[] parent = new int[n];
         for (int i = 0; i < n; i++) {
