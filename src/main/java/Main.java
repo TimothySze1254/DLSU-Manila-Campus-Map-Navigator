@@ -153,8 +153,4 @@ public class Main {
         // A "stop" here is one move between places (places - 1)
         System.out.println("\nNumber of stops: " + (path.size() - 1));
     }
-
-
-
-
 }

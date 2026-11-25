@@ -28,9 +28,18 @@ public class MyGraph<V> {
         adjList.put(origin, nodes);
 
         // Ensures the B -> A adjacency is also added when adding A -> B
-        if (!adjList.containsKey(destination)) {
-            addEdge(destination, origin);
+        if (!adjList.containsKey(destination)){
+            // B is not yet in the adjacency list
+            nodes = new MyArrayList<>();
+            places.add(destination);
+        } else {
+            // B already in the adjacency list
+            nodes = adjList.get(destination);
         }
+
+        // Append a new destination (A) to B's list of nodes
+        nodes.add(origin);
+        adjList.put(destination, nodes);
     }
 
     // Display the adjacency list

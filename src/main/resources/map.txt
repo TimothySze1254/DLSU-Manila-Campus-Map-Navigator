@@ -1,12 +1,19 @@
 >>> Place 1 | Place 2 | distance in meters (based in Google Maps)
->>> 16 places
+>>> 18 places (4 gates)
+
+Corazon Aquino Democratic Square | North Gate | 88.5
+St. La Salle Hall | South Gate | 67.5
+Velasco Hall | Velasco Gate | 48
+
+>>> distances along Taft Ave.
+North Gate | South Gate | 118.5
+North Gate | Velasco Gate | 86
 
 Corazon Aquino Democratic Square | Velasco Hall | 49
 Corazon Aquino Democratic Square | St. Joseph Hall | 59
 Corazon Aquino Democratic Square | Br. Alphonsus Bloemen Hall | 57.5
 Corazon Aquino Democratic Square | Don Enrique T. Yuchengco Hall | 74
 Corazon Aquino Democratic Square | St. La Salle Hall | 110
-Corazon Aquino Democratic Square | North Gate | 88.5
 Corazon Aquino Democratic Square | Learning Commons | 30
 
 St. Joseph Hall | Agno Gate | 28
@@ -18,6 +25,7 @@ Velasco Hall | St. Miguel Hall | 60.5
 
 St. Miguel Hall | St. Mutien Marie Hall | 35.5
 
+>>> distances between entrances of buildings along Fidel Reyes St.
 Agno Gate | Gokongwei Hall | 59
 Gokongwei Hall | Br. Andrew Gonzales Hall | 101.5
 Br. Andrew Gonzales Hall | Enrique M. Razon Sports Center | 17
@@ -25,5 +33,6 @@ Br. Andrew Gonzales Hall | Enrique M. Razon Sports Center | 17
 St. Miguel Hall | Gokongwei Hall | 26
 
 Don Enrique T. Yuchengco Hall | Br. Connon Hall | 44.5
+Br. Connon Hall | St. La Salle Hall | 60
 
 St. Joseph Hall | Faculty Center | 40
