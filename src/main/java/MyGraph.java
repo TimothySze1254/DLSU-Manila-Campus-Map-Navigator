@@ -2,60 +2,65 @@ import java.io.IOException;
 import java.util.*;
 
 public class MyGraph<V> {
-    class Node {
+    class Edge {
         // TODO: to store distance & other info for each node
-        MyArrayList<V> neighbors;
-        MyArrayList<Double> weight;
+        V name;
+        double weight;
 
-        public Node() {
-            neighbors = new MyArrayList<>();
-            weight = new MyArrayList<>();
+        public Edge(V name, double weight) {
+            this.name = name;
+            this.weight = weight;
+        }
+
+        public String toString() {
+            return name + " (" + weight + ")";
         }
     }
 
-    HashMap<V,Node> adjList = new HashMap<>();
+    HashMap<V, MyArrayList<Edge>> adjList = new HashMap<>();
     // Used to obtain the index of a given place
     MyArrayList<V> places = new MyArrayList<>();
 
     // Creates an edge between 2 nodes of the graph
-    // Records an edge in the adjacency list using the relevant nodes
-    void addEdge(V origin, V destination) {
-        Node node;
+    // Records an edge in the adjacency list
+    void addEdge(V origin, V destination, double weight) {
+        MyArrayList<Edge> neighbors;
 
         if (!adjList.containsKey(origin)){
             // origin is not yet in the adjacency list
-            node = new Node();
+            neighbors = new MyArrayList<>();
             places.add(origin);
         } else {
             // origin already in the adjacency list
-            node = adjList.get(origin);
+            neighbors = adjList.get(origin);
         }
 
-        // Append a new destination to origin's list of neighbors
-        node.neighbors.add(destination);
-        adjList.put(origin, node);   // Overwrites old mapping
+        // Create a new edge from origin to destination
+        neighbors.add(new Edge(destination, weight));
+        adjList.put(origin, neighbors);   // Overwrites old mapping
+
 
         // Ensures the B -> A adjacency is also added when adding A -> B
         if (!adjList.containsKey(destination)){
             // B is not yet in the adjacency list
-            node = new Node();
+            neighbors = new MyArrayList<>();
             places.add(destination);
         } else {
             // B already in the adjacency list
-            node = adjList.get(destination);
+            neighbors = adjList.get(destination);
         }
 
-        // Append a new destination (A) to B's list of neighbors
-        node.neighbors.add(origin);
-        adjList.put(destination, node);
+        // Create a new edge from B to A
+        neighbors.add(new Edge(origin, weight));
+        adjList.put(destination, neighbors);
     }
 
     // Display the adjacency list
     void displayGraph() {
         // Display the connections of each node
-        for (Map.Entry<V,Node> m : adjList.entrySet()) {
+        for (Map.Entry<V, MyArrayList<Edge>> m : adjList.entrySet()) {
             IO.println(String.format("%-20s   ==> %s",
-                    m.getKey(), m.getValue().neighbors));
+                    m.getKey(), m.getValue()));
         }
     }
 
@@ -73,7 +78,7 @@ public class MyGraph<V> {
         // Build the graph 1 edge at a time
         for (String[] line : rawMap) {
             //IO.println(Arrays.toString(line));
-            addEdge((V) line[0], (V) line[1]);
+            addEdge((V) line[0], (V) line[1], Double.parseDouble(line[2]));
         }
 
         return true;
@@ -91,14 +96,14 @@ public class MyGraph<V> {
 
     // Retrieve the indices of the neighbors of a given node index
     public MyArrayList<Integer> getNeighborsOf(int nodeIdx) {
-        V nodeName = places.get(nodeIdx); // Corresponding place based on index
+        V node = places.get(nodeIdx); // Corresponding place based on index
 
-        Node node = adjList.get(nodeName);
+        MyArrayList<Edge> neighbors = adjList.get(node);
         MyArrayList<Integer> neighborsIdx = new MyArrayList<>();
 
         // Get the index of each neighbor
-        for (int i = 0; i < node.neighbors.size(); i++) {
-            int idx = places.indexOf(node.neighbors.get(i));
+        for (int i = 0; i < neighbors.size(); i++) {
+            int idx = places.indexOf(neighbors.get(i).name);
             neighborsIdx.add(idx);
         }
 

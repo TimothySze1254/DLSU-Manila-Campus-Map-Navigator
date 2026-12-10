@@ -79,9 +79,9 @@ public class MyArrayList<E> {
 
     @Override
     public String toString() {
-        String[] cleanData = Arrays.stream(data)
+        Object[] cleanData = Arrays.stream(data)
                 .filter(Objects::nonNull)
-                .toArray(String[]::new);
+                .toArray(Object[]::new);
 
         return Arrays.toString(cleanData);
     }
