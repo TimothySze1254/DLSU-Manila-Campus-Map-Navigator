@@ -2,51 +2,60 @@ import java.io.IOException;
 import java.util.*;
 
 public class MyGraph<V> {
-    class GraphNode {
+    class Node {
         // TODO: to store distance & other info for each node
+        MyArrayList<V> neighbors;
+        MyArrayList<Double> weight;
+
+        public Node() {
+            neighbors = new MyArrayList<>();
+            weight = new MyArrayList<>();
+        }
     }
 
-    HashMap<V,MyArrayList<V>> adjList = new HashMap<>();
+    HashMap<V,Node> adjList = new HashMap<>();
     // Used to obtain the index of a given place
     MyArrayList<V> places = new MyArrayList<>();
 
     // Creates an edge between 2 nodes of the graph
-    // Records an edge in the adjacency list
+    // Records an edge in the adjacency list using the relevant nodes
     void addEdge(V origin, V destination) {
-        MyArrayList<V> nodes;
+        Node node;
+
         if (!adjList.containsKey(origin)){
             // origin is not yet in the adjacency list
-            nodes = new MyArrayList<>();
+            node = new Node();
             places.add(origin);
         } else {
             // origin already in the adjacency list
-            nodes = adjList.get(origin);
+            node = adjList.get(origin);
         }
 
-        // Append a new destination to origin's list of nodes
-        nodes.add(destination);
-        adjList.put(origin, nodes);
+        // Append a new destination to origin's list of neighbors
+        node.neighbors.add(destination);
+        adjList.put(origin, node);   // Overwrites old mapping
 
         // Ensures the B -> A adjacency is also added when adding A -> B
         if (!adjList.containsKey(destination)){
             // B is not yet in the adjacency list
-            nodes = new MyArrayList<>();
+            node = new Node();
             places.add(destination);
         } else {
             // B already in the adjacency list
-            nodes = adjList.get(destination);
+            node = adjList.get(destination);
         }
 
-        // Append a new destination (A) to B's list of nodes
-        nodes.add(origin);
-        adjList.put(destination, nodes);
+        // Append a new destination (A) to B's list of neighbors
+        node.neighbors.add(origin);
+        adjList.put(destination, node);
     }
 
     // Display the adjacency list
     void displayGraph() {
         // Display the connections of each node
-        for (Map.Entry<V,MyArrayList<V>> m : adjList.entrySet()) {
-            IO.println(m.getKey() + " ==> " + m.getValue());
+        for (Map.Entry<V,Node> m : adjList.entrySet()) {
+            IO.println(String.format("%-20s   ==> %s",
+                    m.getKey(), m.getValue().neighbors));
         }
     }
 
@@ -82,14 +91,14 @@ public class MyGraph<V> {
 
     // Retrieve the indices of the neighbors of a given node index
     public MyArrayList<Integer> getNeighborsOf(int nodeIdx) {
-        V node = places.get(nodeIdx); // Corresponding place based on index
+        V nodeName = places.get(nodeIdx); // Corresponding place based on index
 
-        MyArrayList<V> neighbors = adjList.get(node);
+        Node node = adjList.get(nodeName);
         MyArrayList<Integer> neighborsIdx = new MyArrayList<>();
 
         // Get the index of each neighbor
-        for (int i = 0; i < neighbors.size(); i++) {
-            int idx = places.indexOf(neighbors.get(i));
+        for (int i = 0; i < node.neighbors.size(); i++) {
+            int idx = places.indexOf(node.neighbors.get(i));
             neighborsIdx.add(idx);
         }
 
