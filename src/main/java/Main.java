@@ -1,3 +1,4 @@
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -11,6 +12,7 @@ public class Main {
         while (running) {
             showMenu();
             String choice = readLine("Enter choice: ");
+            IO.println();
 
             // Input stream closed (e.g. Ctrl+D): leave the loop quietly
             if (choice == null) {
@@ -130,14 +132,48 @@ public class Main {
             return;
         }
 
-        MyArrayList<Integer> path = PathFinder.findPath(graph, start, end);
-        if (path.isEmpty()) {
-            System.out.println("[Error] No path between "
-                    + places.get(start) + " and " + places.get(end) + ".");
-            return;
-        }
+        // Choose between BFS or Dijkstra for finding the shortest path
+        boolean valid = true;
+        do {
+            IO.println("\nWould you like to use (1) BFS, or (2) Dijkstra "
+                    + "to find the shortest path?");
+            int choice = Integer.parseInt(IO.readln());
 
-        printPath(places, path);
+            switch (choice) {
+                case 1 -> {   // BFS
+                    MyArrayList<Integer> path =
+                            PathFinder.findPath(graph, start, end);
+                    if (path.isEmpty()) {
+                        System.out.println("[Error] No path between "
+                                + places.get(start) + " and "
+                                + places.get(end) + ".");
+                        return;
+                    }
+
+                    printPath(places, path);
+                }
+                case 2 -> {   // Dijkstra
+                    PathFinder.DijkstraResult result =
+                            PathFinder.runDijkstra(graph, startName);
+                    List<String> path =
+                            PathFinder.getDijkstraPath(
+                                    result.parents, startName, endName);
+
+                    if (!path.isEmpty()) {
+                        IO.println("Shortest path:\n" + path);
+                        IO.println("Distance: "
+                                + result.distances.get(endName) + " meters");
+                    } else {
+                        IO.println("[Error] No path between "
+                                + startName + " and " + endName + ".");
+                    }
+                }
+                default -> {
+                    IO.println("[Error] Please enter 1 or 2.");
+                    valid = false;
+                }
+            }
+        } while (!valid);
     }
 
     // Prints the path as A -> B -> C and the number of stops

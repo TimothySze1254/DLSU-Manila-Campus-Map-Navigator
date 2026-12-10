@@ -61,7 +61,7 @@ public class PlaceSorter {
         // Sort the copied list using our selection sort method
         sortAlphabetical(copy);
 
-        System.out.println("\n===== CAMPUS PLACES (A-Z) =====");
+        System.out.println("===== CAMPUS PLACES (A-Z) =====");
         for (int i = 0; i < copy.size(); i++) {
             System.out.println((i + 1) + ". " + copy.get(i));
         }
