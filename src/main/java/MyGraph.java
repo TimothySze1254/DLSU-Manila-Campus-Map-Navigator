@@ -2,18 +2,20 @@ import java.io.IOException;
 import java.util.*;
 
 public class MyGraph<V> {
+
+    // Wrapper class to hold edge information (destination, weight, etc.)
     class Edge {
         // TODO: to store distance & other info for each node
-        V name;
+        V target;
         double weight;
 
         public Edge(V name, double weight) {
-            this.name = name;
+            this.target = name;
             this.weight = weight;
         }
 
         public String toString() {
-            return name + " (" + weight + ")";
+            return target + " (" + weight + ")";
         }
     }
 
@@ -103,7 +105,7 @@ public class MyGraph<V> {
 
         // Get the index of each neighbor
         for (int i = 0; i < neighbors.size(); i++) {
-            int idx = places.indexOf(neighbors.get(i).name);
+            int idx = places.indexOf(neighbors.get(i).target);
             neighborsIdx.add(idx);
         }
 

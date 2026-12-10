@@ -1,8 +1,11 @@
+import java.util.*;
+
 public class PathFinder {
 
     // Finds the path with the fewest stops from start to end using BFS.
     // Returns the place indexes in order (start first, end last).
     // Returns an empty list if there is no path or an index is invalid.
+
     public static MyArrayList<Integer> findPath(MyGraph<?> graph,
                                                 int start, int end) {
         MyArrayList<Integer> path = new MyArrayList<>();
@@ -59,4 +62,121 @@ public class PathFinder {
         return path;
     }
 
+
+    // Wrapper class to hold destination and weight of shortest path edge
+    static class PathEdge {
+        String target;
+        double weight;
+
+        PathEdge(String target, double weight) {
+            this.target = target;
+            this.weight = weight;
+        }
     }
+
+    // Wrapper class to return both distances and parent pointers
+    static class DijkstraResult {
+        Map<String, Double> distances;
+        Map<String, String> parents;
+
+        DijkstraResult(Map<String, Double> distances,
+                       Map<String, String> parents) {
+            this.distances = distances;
+            this.parents = parents;
+        }
+    }
+
+    // Finds the shortest distance from a starting node
+    // to all other nodes in a weighted graph
+    // Returns the shortest distances and the shortest path edges as hash maps
+
+    public static DijkstraResult runDijkstra(MyGraph<String> graph, String source) {
+        Map<String, Double> dist = new HashMap<>();
+        Map<String, String> parent = new HashMap<>();
+
+        // Initialize distances to infinity for all nodes
+        for (String node : graph.adjList.keySet()) {
+            dist.put(node, Double.MAX_VALUE);
+        }
+        dist.put(source, 0.0); // Add the starting node with 0 distance
+
+        // Min-heap ordered by shortest distance
+        PriorityQueue<PathEdge> pq = new PriorityQueue<>(Comparator.comparingDouble(e -> e.weight));
+        pq.add(new PathEdge(source, 0));
+
+        while (!pq.isEmpty()) {
+            // Get the front of the queue
+            PathEdge current = pq.poll();
+            String u = current.target;
+            double currentDist = current.weight;
+
+            // Skip outdated entries in the queue
+            // (because can't easily edit entries already in the queue)
+            if (currentDist > dist.getOrDefault(u, Double.MAX_VALUE)) {
+                continue;
+            }
+
+            // Relax all outgoing edges from u
+            MyArrayList<MyGraph<String>.Edge> neighbors = graph.adjList.get(u);
+            if (neighbors == null) continue;   // Skip if no neighbors
+
+            for (int i = 0; i < neighbors.size(); i++) {
+                String v = neighbors.get(i).target;
+                double newDist = dist.get(u) + neighbors.get(i).weight;
+
+                if (newDist < dist.getOrDefault(v, Double.MAX_VALUE)) {
+                    dist.put(v, newDist);
+                    parent.put(v, u);   // Record that v was reached via u
+                    pq.add(new PathEdge(v, newDist));
+                }
+            }
+        }
+
+        return new DijkstraResult(dist, parent);
+    }
+
+    // Backtracks from destination to source using the parent map
+    public static List<String> getDijkstraPath(Map<String, String> parents, String source, String destination) {
+        List<String> path = new ArrayList<>();
+        String current = destination;
+
+        while (current != null) {
+            path.add(current);
+            if (current.equals(source)) {
+                break;
+            }
+            current = parents.get(current);
+        }
+
+        Collections.reverse(path);
+
+        // If the reversed path doesn't start at the source,
+        // the destination is unreachable.
+        if (path.isEmpty() || !path.getFirst().equals(source)) {
+            return Collections.emptyList();
+        }
+
+        return path;
+    }
+
+    public static void main(String[] args) {
+        MyGraph<String> map = new MyGraph<>();
+//        IO.println("\n--- Map Adjacency List ---");
+        map.loadMap();
+        IO.println();
+
+        PathFinder.DijkstraResult result = runDijkstra(map, "Corazon Aquino Democratic Square");
+
+        for (Map.Entry<String, Double> m : result.distances.entrySet()) {
+            IO.println(m.getKey() + " -> " + m.getValue());
+        }
+        IO.println();
+        for (Map.Entry<String, String> m : result.parents.entrySet()) {
+            IO.println(m.getKey() + " -> " + m.getValue());
+        }
+        IO.println();
+        List<String> path;
+        path = getDijkstraPath(result.parents, "Corazon Aquino Democratic Square", "St. Mutien Marie Hall");
+        IO.println(path);
+    }
+}
