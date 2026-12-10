@@ -132,61 +132,103 @@ public class Main {
             return;
         }
 
-        // Choose between BFS or Dijkstra for finding the shortest path
-        boolean valid = true;
+        // Choose between BFS or Dijkstra (or both) to find the shortest path
+        boolean valid;
         do {
-            IO.println("\nWould you like to use (1) BFS, or (2) Dijkstra "
-                    + "to find the shortest path?");
+            valid = true;
+            IO.println("""
+                    
+                    Shortest path options:
+                    1. BFS,  2. Dijkstra,  3. Both""");
             int choice = Integer.parseInt(IO.readln());
+            IO.println();
 
             switch (choice) {
-                case 1 -> {   // BFS
-                    MyArrayList<Integer> path =
-                            PathFinder.findPath(graph, start, end);
-                    if (path.isEmpty()) {
-                        System.out.println("[Error] No path between "
-                                + places.get(start) + " and "
-                                + places.get(end) + ".");
-                        return;
-                    }
-
-                    printPath(places, path);
-                }
-                case 2 -> {   // Dijkstra
-                    PathFinder.DijkstraResult result =
-                            PathFinder.runDijkstra(graph, startName);
-                    List<String> path =
-                            PathFinder.getDijkstraPath(
-                                    result.parents, startName, endName);
-
-                    if (!path.isEmpty()) {
-                        IO.println("Shortest path:\n" + path);
-                        IO.println("Distance: "
-                                + result.distances.get(endName) + " meters");
-                    } else {
-                        IO.println("[Error] No path between "
-                                + startName + " and " + endName + ".");
-                    }
+                case 1 -> printBFSPath(start, end);
+                case 2 -> printDijkstraPath(startName, endName);
+                case 3 -> {
+                    printBFSPath(start, end);
+                    IO.println();
+                    printDijkstraPath(startName, endName);
                 }
                 default -> {
-                    IO.println("[Error] Please enter 1 or 2.");
+                    IO.println("[Error] Please enter 1, 2, or 3.");
                     valid = false;
                 }
             }
         } while (!valid);
     }
 
-    // Prints the path as A -> B -> C and the number of stops
-    private static void printPath(MyArrayList<String> places,
-                                  MyArrayList<Integer> path) {
-        System.out.println("\nShortest path:");
+    // Prints the BFS path and the number of stops
+    private static void printBFSPath(int start, int end) {
+        MyArrayList<String> places = graph.getPlaces();
+        MyArrayList<Integer> path = PathFinder.findPath(graph, start, end);
+
+        if (path.isEmpty()) {
+            System.out.println("[Error] No path between " +
+                    places.get(start) + " and " +
+                    places.get(end) + ".");
+            return;
+        }
+
+        String arrow = "     V      ";
+
+        IO.println("--- BFS Shortest Path ---");
         for (int i = 0; i < path.size(); i++) {
-            System.out.print(places.get(path.get(i)));
-            if (i < path.size() - 1) {
-                System.out.print(" -> ");
+            String place = places.get(path.get(i));
+
+            if (i == 0) {
+                IO.println(place);
+                IO.println(arrow);
+            } else if (i == path.size() - 1) {
+                IO.println(arrow);
+                IO.println(place);
+            } else {
+                IO.println(arrow + place);
             }
         }
+
         // A "stop" here is one move between places (places - 1)
         System.out.println("\nNumber of stops: " + (path.size() - 1));
+    }
+
+    // Prints the Dijkstra path and the total distance
+    private static void printDijkstraPath(String startName,
+                                          String endName) {
+        PathFinder.DijkstraResult result =
+                PathFinder.runDijkstra(graph, startName);
+        List<String> path =
+                PathFinder.getDijkstraPath(result.parents, startName, endName);
+
+        if (path.isEmpty()) {
+            IO.println("[Error] No path between " +
+                    startName + " and " + endName + ".");
+            return;
+        }
+
+        double prevDist = 0;
+        String arrow = "     V      %-10s  %s";
+
+        IO.println("--- Dijkstra Shortest Path ---");
+        for (int i = 0; i < path.size(); i++) {
+            String place = path.get(i);
+
+            if (i == 0) {
+                IO.println(place);
+                IO.println(String.format(arrow, "", ""));
+            } else if (i == path.size() - 1) {
+                IO.println(String.format(arrow, "", ""));
+                IO.println(place + "  (+" +
+                        (result.distances.get(place) - prevDist) + " m)");
+            } else {
+                IO.println(String.format(arrow,
+                        "(+" + (result.distances.get(place) - prevDist) + " m)",
+                        place));
+                prevDist = result.distances.get(place);
+            }
+        }
+
+        IO.println("\nTotal Distance: " +
+                result.distances.get(endName) + " meters");
     }
 }
