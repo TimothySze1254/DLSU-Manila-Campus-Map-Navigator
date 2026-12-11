@@ -159,24 +159,54 @@ public class PathFinder {
         return path;
     }
 
+    // Dijkstra Testing
     public static void main(String[] args) {
         MyGraph<String> map = new MyGraph<>();
-//        IO.println("\n--- Map Adjacency List ---");
         map.loadMap();
         IO.println();
 
-        PathFinder.DijkstraResult result = runDijkstra(map, "Corazon Aquino Democratic Square");
+        String start = "Corazon Aquino Democratic Square";
+        String end = "Br. Andrew Gonzales Hall";
 
+        PathFinder.DijkstraResult result = runDijkstra(map, start);
+
+        IO.println("FROM " + start + " ...");
         for (Map.Entry<String, Double> m : result.distances.entrySet()) {
-            IO.println(m.getKey() + " -> " + m.getValue());
+            IO.println("TO " + m.getKey() + " - " + m.getValue() + " meters");
         }
-        IO.println();
+        IO.println("\n--- Shortest Path Edges ---");
+        IO.println("STARTING AT " + start + " ...\n");
         for (Map.Entry<String, String> m : result.parents.entrySet()) {
-            IO.println(m.getKey() + " -> " + m.getValue());
+            IO.println(m.getValue() + " -> " + m.getKey());
         }
         IO.println();
+
         List<String> path;
-        path = getDijkstraPath(result.parents, "Corazon Aquino Democratic Square", "St. Mutien Marie Hall");
-        IO.println(path);
+        path = getDijkstraPath(result.parents, start, end);
+
+        double prevDist = 0;
+        String arrow = "     V      %-10s  %s";
+
+        IO.println("--- Dijkstra Shortest Path ---");
+        for (int i = 0; i < path.size(); i++) {
+            String place = path.get(i);
+
+            if (i == 0) {
+                IO.println(place);
+                IO.println(String.format(arrow, "", ""));
+            } else if (i == path.size() - 1) {
+                IO.println(String.format(arrow, "", ""));
+                IO.println(place + "  (+" +
+                        (result.distances.get(place) - prevDist) + " m)");
+            } else {
+                IO.println(String.format(arrow,
+                        "(+" + (result.distances.get(place) - prevDist) + " m)",
+                        place));
+                prevDist = result.distances.get(place);
+            }
+        }
+
+        IO.println("\nTotal Distance: " +
+                result.distances.get(end) + " meters");
     }
 }
