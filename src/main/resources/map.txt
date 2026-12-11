@@ -1,5 +1,5 @@
 >>> Place 1 | Place 2 | distance in meters (measured using Google Maps)
->>> 22 places (4 gates, 2 LRT stations, 1 place with 2 nodes)
+>>> 23 places (4 gates, 2 LRT stations, 1 place with 2 nodes, 1 test)
 
 Corazon Aquino Democratic Square | North Gate | 88.5
 St. La Salle Hall | South Gate | 67.5
@@ -48,3 +48,5 @@ Br. Connon Hall | St. La Salle Hall | 60
 >>> LRT 1 stations to nearest place
 Vito Cruz Station | South Gate | 75
 Quirino Station | Enrique M. Razon Sports Center | 371
+
+Test | Test | 0

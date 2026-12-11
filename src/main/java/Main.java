@@ -48,7 +48,7 @@ public class Main {
     }
 
     private static void showMenu() {
-        System.out.println("\n===== CAMPUS MAP FINDER =====");
+        System.out.println("\n===== CAMPUS MAP NAVIGATOR =====");
         System.out.println("1. Load the map file");
         System.out.println("2. Show all places (A-Z)");
         System.out.println("3. Find a path between 2 places");
