@@ -32,6 +32,7 @@ _A Term-End Project in Data Structures and Algorithms Lecture (DATSTAL)_
 - MyArrayList.java
   - _add(), get(), set(), indexOf(), contains(), size(), isEmpty()_
 - PlaceSorter.java _(Selection Sort + Linear Search)_
+- PlaceListTest.java
 
 **Gerilla, Edwin**
 - MyArrayList.java
@@ -47,5 +48,7 @@ _A Term-End Project in Data Structures and Algorithms Lecture (DATSTAL)_
 - MyGraph.java
 - PathFinder.java _(Dijkstra's Algorithm)_
   - _runDijkstra(), getDijkstraPath(), PathEdge, DijkstraResult_
+- Main.java
+  - _printDijkstraPath(), integration into find path option_
 
 
