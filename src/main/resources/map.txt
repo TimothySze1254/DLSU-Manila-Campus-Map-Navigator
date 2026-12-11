@@ -1,8 +1,10 @@
->>> Place 1 | Place 2 | distance in meters (based in Google Maps)
->>> 18 places (4 gates)
+>>> Place 1 | Place 2 | distance in meters (measured using Google Maps)
+>>> 22 places (4 gates, 2 LRT stations, 1 place with 2 nodes)
 
 Corazon Aquino Democratic Square | North Gate | 88.5
 St. La Salle Hall | South Gate | 67.5
+St. La Salle Hall | North Gate | 72.5
+St. La Salle Hall | Velasco Hall | 91
 Velasco Hall | Velasco Gate | 48
 
 >>> distances along Taft Ave.
@@ -16,23 +18,33 @@ Corazon Aquino Democratic Square | Don Enrique T. Yuchengco Hall | 74
 Corazon Aquino Democratic Square | St. La Salle Hall | 110
 Corazon Aquino Democratic Square | Learning Commons | 30
 
-St. Joseph Hall | Agno Gate | 28
 Br. Alphonsus Bloemen Hall | Agno Gate | 48
+Br. Alphonsus Bloemen Hall | St. Miguel Hall | 38.5
+Velasco Hall | St. Miguel Hall | 66.5
+Velasco Hall | Br. Alphonsus Bloemen Hall | 57.5
 
-Br. Alphonsus Bloemen Hall | St. Miguel Hall | 27
-St. Joseph Hall | St. Miguel Hall | 73.5
-Velasco Hall | St. Miguel Hall | 60.5
+>>> SJ split into 2 nodes for better distances
+St. Joseph Hall (North) | St. Miguel Hall | 53.5
+St. Joseph Hall (North) | Br. Alphonsus Bloemen Hall | 31
+St. Joseph Hall (North) | William Hall | 33
 
-St. Miguel Hall | St. Mutien Marie Hall | 35.5
+St. Joseph Hall | St. Joseph Hall (North) | 36.5
+St. Joseph Hall | Br. Alphonsus Bloemen Hall | 47.5
+St. Joseph Hall | Faculty Center | 40
+
+St. Miguel Hall | St. Mutien Marie Hall | 34.5
+St. Miguel Hall | Gokongwei Hall | 56.5
+St. Miguel Hall | Agno Gate | 43.5
 
 >>> distances between entrances of buildings along Fidel Reyes St.
-Agno Gate | Gokongwei Hall | 59
-Gokongwei Hall | Br. Andrew Gonzales Hall | 101.5
-Br. Andrew Gonzales Hall | Enrique M. Razon Sports Center | 17
-
-St. Miguel Hall | Gokongwei Hall | 26
+Agno Gate | Gokongwei Hall | 59.5
+Agno Gate | Velasco Hall | 26.5
+Gokongwei Hall | Br. Andrew Gonzales Hall | 100.5
+Br. Andrew Gonzales Hall | Enrique M. Razon Sports Center | 25
 
 Don Enrique T. Yuchengco Hall | Br. Connon Hall | 44.5
 Br. Connon Hall | St. La Salle Hall | 60
 
-St. Joseph Hall | Faculty Center | 40
+>>> LRT 1 stations to nearest place
+Vito Cruz Station | South Gate | 75
+Quirino Station | Enrique M. Razon Sports Center | 371
