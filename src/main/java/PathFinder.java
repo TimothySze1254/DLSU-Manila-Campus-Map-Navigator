@@ -90,7 +90,8 @@ public class PathFinder {
     // to all other nodes in a weighted graph
     // Returns the shortest distances and the shortest path edges as hash maps
 
-    public static DijkstraResult runDijkstra(MyGraph<String> graph, String source) {
+    public static DijkstraResult runDijkstra(MyGraph<String> graph,
+                                             String source) {
         Map<String, Double> dist = new HashMap<>();
         Map<String, String> parent = new HashMap<>();
 
@@ -101,7 +102,8 @@ public class PathFinder {
         dist.put(source, 0.0); // Add the starting node with 0 distance
 
         // Min-heap ordered by shortest distance
-        PriorityQueue<PathEdge> pq = new PriorityQueue<>(Comparator.comparingDouble(e -> e.weight));
+        PriorityQueue<PathEdge> pq = new PriorityQueue<>(
+                Comparator.comparingDouble(e -> e.weight));
         pq.add(new PathEdge(source, 0));
 
         while (!pq.isEmpty()) {
@@ -136,7 +138,9 @@ public class PathFinder {
     }
 
     // Backtracks from destination to source using the parent map
-    public static List<String> getDijkstraPath(Map<String, String> parents, String source, String destination) {
+    public static List<String> getDijkstraPath(Map<String, String> parents,
+                                               String source,
+                                               String destination) {
         List<String> path = new ArrayList<>();
         String current = destination;
 

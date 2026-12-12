@@ -5,7 +5,6 @@ public class MyGraph<V> {
 
     // Wrapper class to hold edge information (destination, weight, etc.)
     class Edge {
-        // TODO: to store distance & other info for each node
         V target;
         double weight;
 
